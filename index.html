@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jungle Safari & Super Actions — Урок англійської для Амелі (6 р.)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+      --rose: #f43f5e;
+      --violet: #a78bfa;
+      --radius: 20px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 18px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--emerald), var(--sky));
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #334155;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #34d399, var(--emerald));
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber), #d97706);
+      border-color: transparent;
+      color: #0f172a;
+    }
+
+    .btn-amber:hover {
+      background: linear-gradient(135deg, #fbbf24, var(--amber));
+    }
+
+    .btn-sky {
+      background: linear-gradient(135deg, var(--sky), #0284c7);
+      border-color: transparent;
+      color: #0f172a;
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, var(--rose), #e11d48);
+      border-color: transparent;
+    }
+
+    .btn-sound-on {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+
+    .btn-sound-off {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.5);
+      color: #fda4af;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    /* Stage Navigation */
+    .stage-nav-wrap {
+      max-width: 1200px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+    }
+
+    .stage-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .stage-tab {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .stage-tab:hover {
+      color: var(--text);
+      border-color: var(--sky);
+    }
+
+    .stage-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.22));
+      border-color: var(--sky);
+      color: var(--text);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.2);
+    }
+
+    .stage-time {
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--amber);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 14px auto 40px;
+      padding: 0 20px;
+    }
+
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 16px;
+      margin-top: 4px;
+    }
+
+    /* Video Card */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-box {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-fallback {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+    }
+
+    /* Feeling & Warmup Cards */
+    .feelings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .feeling-btn {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+
+    .feeling-btn:hover, .feeling-btn.selected {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .feeling-emoji {
+      font-size: 42px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .feeling-label {
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    /* Flashcards Grid */
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .flashcard {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .flashcard:hover {
+      transform: translateY(-4px);
+      border-color: var(--sky);
+    }
+
+    .flashcard.learned {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+
+    .fc-emoji {
+      font-size: 68px;
+      line-height: 1.1;
+      margin: 8px 0 12px;
+      display: block;
+      user-select: none;
+    }
+
+    .fc-word {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-bottom: 4px;
+    }
+
+    .fc-ua {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .fc-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Memory Game */
+    .memory-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 1fr));
+      gap: 14px;
+      max-width: 720px;
+      margin: 18px auto 0;
+    }
+
+    @media (max-width: 600px) {
+      .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      perspective: 900px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+
+    .mem-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.42s ease;
+    }
+
+    .mem-card.flipped .mem-inner,
+    .mem-card.matched .mem-inner {
+      transform: rotateY(180deg);
+    }
+
+    .mem-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border);
+    }
+
+    .mem-front {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      font-size: 38px;
+    }
+
+    .mem-back {
+      background: var(--surface-2);
+      transform: rotateY(180deg);
+      padding: 8px;
+    }
+
+    .mem-card.matched .mem-back {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    .mem-emoji {
+      font-size: 50px;
+      line-height: 1;
+    }
+
+    .mem-label {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: var(--text);
+    }
+
+    /* Double Wheels */
+    .wheels-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .wheels-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wheel-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .wheel-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .wheel-wrap {
+      position: relative;
+      width: 300px;
+      max-width: 100%;
+      margin: 0 auto 14px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid var(--amber);
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    canvas.wheel-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 50%;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .wheel-result-banner {
+      margin-top: 22px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.16));
+      border: 2px solid var(--sky);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .combo-sentence {
+      font-size: 30px;
+      font-weight: 900;
+      color: #fde68a;
+      margin: 10px 0;
+    }
+
+    /* Sentence Builder */
+    .sentence-strip {
+      background: #0b1220;
+      border: 2px dashed var(--sky);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .sentence-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .token-slot {
+      min-width: 130px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .token-slot.filled {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .sentence-text-preview {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--sky);
+      margin-bottom: 12px;
+    }
+
+    .builder-columns {
+      display: grid;
+      grid-template-columns: 1.2fr 0.7fr 1.2fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .builder-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .builder-col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .builder-col h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      color: var(--amber);
+      text-align: center;
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .tile-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .builder-tile {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .builder-tile:hover {
+      border-color: var(--sky);
+      transform: translateY(-2px);
+    }
+
+    .builder-tile.active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.22);
+    }
+
+    /* Bonus Games (What's Missing & Quiz) */
+    .subtabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .missing-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .missing-card {
+      width: 145px;
+      height: 155px;
+      border-radius: 20px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .missing-card.hidden-mystery {
+      background: linear-gradient(135deg, #4c1d95, #1e1b4b);
+      border-color: var(--violet);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(150px, 1fr));
+      gap: 14px;
+      max-width: 560px;
+      margin: 20px auto 0;
+    }
+
+    .quiz-opt {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--sky);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.22);
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--rose);
+      background: rgba(244, 63, 94, 0.18);
+    }
+
+    /* Certificate */
+    .certificate {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 3px solid var(--amber);
+      border-radius: 26px;
+      padding: 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sticker-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .sticker-btn {
+      font-size: 32px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .sticker-board {
+      min-height: 70px;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px dashed var(--amber);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      font-size: 36px;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .guide-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .guide-item {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #020617;
+      color: var(--text);
+      border: 1px solid var(--sky);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 110;
+    }
+
+    /* Stage Footer Navigation */
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🦁</div>
+        <div>
+          <h1>Jungle Safari &amp; Super Actions</h1>
+          <p>Інтерактивний урок для Амелі (6 років) • 60 хвилин</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="pill" title="Зірочки за активність">
+          <span>⭐</span>
+          <span id="starCount">0</span>
+        </div>
+
+        <div class="pill">
+          <span>⏱️</span>
+          <span id="timerDisplay">60:00</span>
+          <button class="btn btn-sm btn-primary" id="timerToggleBtn" type="button">Старт</button>
+          <button class="btn btn-sm" id="timerResetBtn" type="button" title="Скинути таймер">↺</button>
+        </div>
+
+        <button class="btn btn-sound-off" id="soundToggleBtn" type="button">
+          🔇 Звук: ВИМК
+        </button>
+
+        <button class="btn" id="guideOpenBtn" type="button">
+          👩‍🏫 Підказка
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stage-nav-wrap">
+    <nav class="stage-nav" id="stageNav" aria-label="Етапи уроку">
+      <button class="stage-tab active" data-stage="1" type="button">1. 👋 Hello Song <span class="stage-time">5 хв</span></button>
+      <button class="stage-tab" data-stage="2" type="button">2. 🦁 Тварини джунглів <span class="stage-time">8 хв</span></button>
+      <button class="stage-tab" data-stage="3" type="button">3. ⚡ Супер-дії <span class="stage-time">8 хв</span></button>
+      <button class="stage-tab" data-stage="4" type="button">4. 🃏 Знайди пару <span class="stage-time">8 хв</span></button>
+      <button class="stage-tab" data-stage="5" type="button">5. 💃 Shake Break <span class="stage-time">5 хв</span></button>
+      <button class="stage-tab" data-stage="6" type="button">6. 🎡 2 Колеса <span class="stage-time">10 хв</span></button>
+      <button class="stage-tab" data-stage="7" type="button">7. 🧩 Склади речення <span class="stage-time">8 хв</span></button>
+      <button class="stage-tab" data-stage="8" type="button">8. 🎮 Ігри-сюрпризи <span class="stage-time">5 хв</span></button>
+      <button class="stage-tab" data-stage="9" type="button">9. 👋 Bye Bye &amp; Диплом <span class="stage-time">3 хв</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- STAGE 1: HELLO SONG -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">👋 Hello Song &amp; Розминка</h2>
+            <p class="section-sub">Співаємо пісеньку-вітання та розповідаємо, який у нас сьогодні настрій!</p>
+          </div>
+          <button class="btn btn-amber" id="helloStarBtn" type="button">⭐ +1 за пісеньку</button>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-box">
+            <div class="video-frame-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/fN1Cyr0ZK9M"
+                title="Hello Hello! Can You Clap Your Hands? - Super Simple Songs"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-fallback">
+              <span>🎵 Hello Hello! Can You Clap Your Hands?</span>
+              <a class="btn btn-sm btn-rose" href="https://www.youtube.com/watch?v=fN1Cyr0ZK9M" target="_blank" rel="noopener noreferrer">
+                ▶ Дивитися на YouTube
+              </a>
+            </div>
+          </div>
+
+          <div class="card" style="background: var(--surface-2);">
+            <h3 style="font-size: 21px; margin-bottom: 8px;">💬 How are you today, Ameli?</h3>
+            <p style="color: var(--muted); font-size: 15px; margin-bottom: 14px;">
+              Натисни на смайлик і скажи: <strong>"I'm ..."</strong>
+            </p>
+            <div class="feelings-grid" id="feelingsGrid"></div>
+            <div id="feelingResponse" style="margin-top: 14px; font-weight: 800; font-size: 20px; color: var(--emerald); text-align: center; min-height: 30px;"></div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <span></span>
+          <button class="btn btn-primary" data-goto="2" type="button">Далі: Тварини джунглів ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: ANIMALS -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🦁 Jungle Animals (Тварини джунглів)</h2>
+            <p class="section-sub">Натискай на картку, щоб почути слово (коли звук увімкнено) та позначити вивчене!</p>
+          </div>
+          <button class="btn btn-sm" id="toggleWordLabelsBtn" type="button">👁️ Сховати підписи</button>
+        </div>
+
+        <div class="flashcards-grid" id="animalsGrid"></div>
+
+        <div class="stage-footer">
+          <button class="btn" data-goto="1" type="button">⬅ Назад</button>
+          <button class="btn btn-primary" data-goto="3" type="button">Далі: Супер-дії ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: ACTIONS -->
+    <section class="stage-panel" id="stage-3">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">⚡ Super Actions (Супер-дії)</h2>
+            <p class="section-sub">Слухаємо дієслово, повторюємо вголос і показуємо рух перед камерою!</p>
+          </div>
+          <div class="pill" style="color: var(--amber);">🏃 Рухаємось і повторюємо!</div>
+        </div>
+
+        <div class="flashcards-grid" id="actionsGrid"></div>
+
+        <div class="stage-footer">
+          <button class="btn" data-goto="2" type="button">⬅ Назад</button>
+          <button class="btn btn-primary" data-goto="4" type="button">Далі: Знайди пару ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: MEMORY GAME -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🃏 Знайди пару (Memory Game)</h2>
+            <p class="section-sub">Відкривай по 2 картки та називай слово англійською, коли знайдеш пару!</p>
+          </div>
+          <div class="memory-controls">
+            <select id="memoryModeSelect" class="btn btn-sm" aria-label="Режим гри">
+              <option value="animals-6">🦁 Тварини (6 пар)</option>
+              <option value="actions-6">⚡ Дії (6 пар)</option>
+              <option value="mix-8">🌟 Мікс (8 пар)</option>
+            </select>
+            <div class="pill">Ходів: <span id="memMoves">0</span></div>
+            <div class="pill">Пар: <span id="memPairs">0</span></div>
+            <button class="btn btn-sm btn-amber" id="memRestartBtn" type="button">🔄 Нова гра</button>
+          </div>
+        </div>
+
+        <div class="memory-grid" id="memoryGrid"></div>
+
+        <div class="stage-footer">
+          <button class="btn" data-goto="3" type="button">⬅ Назад</button>
+          <button class="btn btn-primary" data-goto="5" type="button">Далі: Shake Break! ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: SHAKE BREAK SONG -->
+    <section class="stage-panel" id="stage-5">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">💃 Shake Break Song! (Музична пауза)</h2>
+            <p class="section-sub">Час піднятися, потрусити ручками, ніжками й відпочити!</p>
+          </div>
+          <button class="btn btn-amber" id="shakeStarBtn" type="button">⭐ +1 за руханку</button>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-box">
+            <div class="video-frame-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/s-8CSs7XnIo"
+                title="Shake Break | Brain Breaks | Jack Hartmann"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-fallback">
+              <span>🎶 Shake Break — Jack Hartmann</span>
+              <a class="btn btn-sm btn-rose" href="https://www.youtube.com/watch?v=s-8CSs7XnIo" target="_blank" rel="noopener noreferrer">
+                ▶ Дивитися на YouTube
+              </a>
+            </div>
+          </div>
+
+          <div class="card" style="background: var(--surface-2);">
+            <h3 style="font-size: 20px; margin-bottom: 10px;">🕺 Міні-завдання з пісеньки:</h3>
+            <p style="color: var(--muted); font-size: 15px; margin-bottom: 14px;">Натискай та виконуй разом з Амелі:</p>
+            <div class="feelings-grid" id="shakeCommandsGrid"></div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn" data-goto="4" type="button">⬅ Назад</button>
+          <button class="btn btn-primary" data-goto="6" type="button">Далі: 2 Колеса ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: TWO INTERACTIVE WHEELS -->
+    <section class="stage-panel" id="stage-6">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🎡 Два інтерактивні колеса!</h2>
+            <p class="section-sub">Крути обидва колеса, складай смішне або правдиве речення та голосуй: правда чи вигадка!</p>
+          </div>
+          <button class="btn btn-amber" id="spinBothBtn" type="button">🎲 КРУТИТИ ОБИДВА!</button>
+        </div>
+
+        <div class="wheels-layout">
+          <div class="wheel-box">
+            <div class="wheel-title">1️⃣ Колесо: Тварина (Who?)</div>
+            <div class="wheel-wrap">
+              <div class="wheel-pointer"></div>
+              <canvas id="wheelCanvas1" class="wheel-canvas" width="320" height="320"></canvas>
+            </div>
+            <button class="btn btn-sky" id="spinWheel1Btn" type="button">🎡 Крутити 1-ше</button>
+            <div id="wheel1Pick" style="margin-top: 10px; font-weight: 800; font-size: 20px;">🦁 Lion</div>
+          </div>
+
+          <div class="wheel-box">
+            <div class="wheel-title">2️⃣ Колесо: Дія (Action!)</div>
+            <div class="wheel-wrap">
+              <div class="wheel-pointer"></div>
+              <canvas id="wheelCanvas2" class="wheel-canvas" width="320" height="320"></canvas>
+            </div>
+            <button class="btn btn-primary" id="spinWheel2Btn" type="button">🎡 Крутити 2-ге</button>
+            <div id="wheel2Pick" style="margin-top: 10px; font-weight: 800; font-size: 20px;">🦘 Jump</div>
+          </div>
+        </div>
+
+        <div class="wheel-result-banner" id="wheelResultBanner">
+          <div style="font-size: 16px; color: var(--muted);">Спробуйте сказати це речення вголос:</div>
+          <div class="combo-sentence" id="comboSentenceText">The lion can jump! 🦁🦘</div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px;">
+            <button class="btn btn-sky" id="speakComboBtn" type="button">🔊 Послухати</button>
+            <button class="btn btn-primary" id="voteRealBtn" type="button">✅ Yes, it can! (<span id="realScore">0</span>)</button>
+            <button class="btn btn-rose" id="voteSillyBtn" type="button">🤪 No, it's silly! (<span id="sillyScore">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn" data-goto="5" type="button">⬅ Назад</button>
+          <button class="btn btn-primary" data-goto="7" type="button">Далі: Склади речення ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 7: SENTENCE BUILDER -->
+    <section class="stage-panel" id="stage-7">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🧩 Склади речення (Sentence Builder)</h2>
+            <p class="section-sub">Обирай картки з 3 колонок і будуй власні речення англійською!</p>
+          </div>
+          <button class="btn btn-amber" id="newChallengeBtn" type="button">🎯 Нове завдання</button>
+        </div>
+
+        <div class="pill" id="challengeBanner" style="margin-bottom: 16px; display: inline-flex; color: #fde68a;">
+          🎯 Завдання: Склади речення про себе: «Я вмію танцювати!»
+        </div>
+
+        <div class="sentence-strip">
+          <div class="sentence-tokens">
+            <div class="token-slot filled" id="slotSubject">
+              <span style="font-size: 38px;">👧</span>
+              <span>I</span>
+            </div>
+            <div class="token-slot filled" id="slotModal">
+              <span style="font-size: 38px;">✅</span>
+              <span>can</span>
+            </div>
+            <div class="token-slot filled" id="slotVerb">
+              <span style="font-size: 38px;">💃</span>
+              <span>dance</span>
+            </div>
+          </div>
+
+          <div class="sentence-text-preview" id="builtSentenceText">I can dance!</div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+            <button class="btn btn-sky" id="speakBuiltBtn" type="button">🔊 Послухати речення</button>
+            <button class="btn btn-primary" id="saveSentenceStarBtn" type="button">⭐ Сказала вголос! (+1)</button>
+          </div>
+        </div>
+
+        <div class="builder-columns">
+          <div class="builder-col">
+            <h3>1. Хто? (Who)</h3>
+            <div class="tile-grid" id="subjectTiles"></div>
+          </div>
+          <div class="builder-col">
+            <h3>2. Може? (Can / Can't)</h3>
+            <div class="tile-grid single-col" id="modalTiles"></div>
+          </div>
+          <div class="builder-col">
+            <h3>3. Що робити? (Action)</h3>
+            <div class="tile-grid" id="verbTiles"></div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn" data-goto="6" type="button">⬅ Назад</button>
+          <button class="btn btn-primary" data-goto="8" type="button">Далі: Ігри-сюрпризи ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 8: BONUS GAMES -->
+    <section class="stage-panel" id="stage-8">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🎮 Ігри-сюрпризи</h2>
+            <p class="section-sub">Дві швидкі ігри на увагу та розуміння на слух!</p>
+          </div>
+        </div>
+
+        <div class="subtabs">
+          <button class="btn btn-sky" id="tabMissingBtn" type="button">👀 Що зникло?</button>
+          <button class="btn" id="tabQuizBtn" type="button">🎯 Вгадай хто це!</button>
+        </div>
+
+        <!-- Game A: What's Missing -->
+        <div id="gameMissingPanel">
+          <div style="text-align: center;">
+            <p style="font-size: 18px; margin-bottom: 12px;" id="missingStatus">
+              Запам'ятай усі 5 карток, а потім натисни <strong>«🙈 Заплющ очі!»</strong>
+            </p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+              <button class="btn btn-amber" id="hideOneBtn" type="button">🙈 Заплющ очі!</button>
+              <button class="btn btn-primary" id="revealMissingBtn" type="button" disabled>✨ Показати відповідь</button>
+              <button class="btn" id="newMissingRoundBtn" type="button">🔄 Інші картки</button>
+            </div>
+          </div>
+          <div class="missing-stage" id="missingStage"></div>
+        </div>
+
+        <!-- Game B: Quiz -->
+        <div id="gameQuizPanel" style="display: none; text-align: center;">
+          <div class="pill" style="margin-bottom: 12px;">Питання <span id="quizNum">1</span> / <span id="quizTotal">5</span></div>
+          <h3 id="quizPrompt" style="font-size: 24px; margin-bottom: 12px;"></h3>
+          <button class="btn btn-sky btn-sm" id="speakQuizBtn" type="button">🔊 Послухати загадку</button>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div id="quizFeedback" style="margin-top: 16px; font-size: 20px; font-weight: 800; min-height: 30px;"></div>
+          <button class="btn btn-amber" id="nextQuizBtn" type="button" style="margin-top: 12px; display: none;">Наступна загадка ➡</button>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn" data-goto="7" type="button">⬅ Назад</button>
+          <button class="btn btn-primary" data-goto="9" type="button">Далі: Bye Bye &amp; Диплом ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 9: BYE BYE & DIPLOMA -->
+    <section class="stage-panel" id="stage-9">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">👋 Bye Bye Song &amp; Диплом Амелі</h2>
+            <p class="section-sub">Співаємо прощальну пісеньку та святкуємо чудову роботу!</p>
+          </div>
+          <button class="btn btn-amber" id="celebrateBtn" type="button">🎉 Запустити конфеті!</button>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-box">
+            <div class="video-frame-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/PraN5ZoSjiY"
+                title="Bye Bye Goodbye | Super Simple Songs"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-fallback">
+              <span>🎵 Bye Bye Goodbye — Super Simple Songs</span>
+              <a class="btn btn-sm btn-rose" href="https://www.youtube.com/watch?v=PraN5ZoSjiY" target="_blank" rel="noopener noreferrer">
+                ▶ Дивитися на YouTube
+              </a>
+            </div>
+          </div>
+
+          <div class="certificate">
+            <div style="font-size: 56px; margin-bottom: 6px;">🏆</div>
+            <h3 style="font-size: 26px; color: var(--amber); margin-bottom: 6px;">Super Jungle Explorer!</h3>
+            <p style="font-size: 18px; margin-bottom: 12px;">
+              Цей диплом отримує <strong>Амелі</strong> за чудовий урок англійської!
+            </p>
+            <div class="pill" style="font-size: 20px; border-color: var(--amber);">
+              ⭐ Зібрано зірочок: <span id="finalStars">0</span>
+            </div>
+
+            <p style="margin-top: 16px; font-size: 15px; color: var(--muted);">Обери наліпки на свій диплом:</p>
+            <div class="sticker-tray" id="stickerTray">
+              <button class="sticker-btn" data-sticker="🦁" type="button">🦁</button>
+              <button class="sticker-btn" data-sticker="🦋" type="button">🦋</button>
+              <button class="sticker-btn" data-sticker="👑" type="button">👑</button>
+              <button class="sticker-btn" data-sticker="🌈" type="button">🌈</button>
+              <button class="sticker-btn" data-sticker="🦜" type="button">🦜</button>
+              <button class="sticker-btn" data-sticker="🎈" type="button">🎈</button>
+            </div>
+            <div class="sticker-board" id="stickerBoard">
+              <span style="font-size: 15px; color: var(--muted);">Натисни на наліпки вище, щоб прикрасити диплом!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn" data-goto="8" type="button">⬅ Назад</button>
+          <span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Teacher Guide Modal -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+        <h2 id="guideTitle">👩‍🏫 Підказка для вчителя (План на 60 хв)</h2>
+        <button class="btn btn-sm" id="guideCloseBtn" type="button">✖ Закрити</button>
+      </div>
+      <p style="color: var(--muted); font-size: 15px;">
+        Урок розрахований на усне мовлення без обов'язкового читання. Звук за замовчуванням вимкнено — вмикайте кнопку <strong>🔊 Звук</strong> у верхній панелі лише тоді, коли потрібно озвучити слово чи речення.
+      </p>
+      <div class="guide-list">
+        <div class="guide-item"><strong>1. Hello Song (5 хв):</strong> Заспівайте разом, зробіть рухи (clap, stretch, touch toes). Запитайте: <em>"How are you today?"</em> — нехай Амелі обере смайлик.</div>
+        <div class="guide-item"><strong>2. Тварини джунглів (8 хв):</strong> Показуйте по 1 картці, просіть повторити слово та зобразити тваринку звуком чи рухом. Можна сховати підписи кнопкою <em>«👁️ Сховати підписи»</em>.</div>
+        <div class="guide-item"><strong>3. Супер-дії (8 хв):</strong> Метод TPR — називайте дію, а Амелі показує її на камеру. Потім поміняйтеся ролями: вона показує, ви вгадуєте!</div>
+        <div class="guide-item"><strong>4. Знайди пару (8 хв):</strong> Почніть з 6 пар тварин, потім зіграйте раунд на дії або 8-парний мікс. Кожна знайдена пара — це привід сказати слово вголос.</div>
+        <div class="guide-item"><strong>5. Shake Break (5 хв):</strong> Весела перерва! Танцюйте під Jack Hartmann і натискайте міні-команди поруч.</div>
+        <div class="guide-item"><strong>6. Два колеса (10 хв):</strong> Головна родзинка! Крутіть обидва колеса одночасно. Якщо випало <em>Elephant + Fly</em> — смійтеся разом і тисніть <em>"No, it's silly!"</em>.</div>
+        <div class="guide-item"><strong>7. Склади речення (8 хв):</strong> Тренуємо структуру <em>"I can..."</em> та <em>"The [animal] can / can't..."</em>. Використовуйте кнопку <em>«🎯 Нове завдання»</em> для підказок.</div>
+        <div class="guide-item"><strong>8. Ігри-сюрпризи (5 хв):</strong> Спочатку 2–3 раунди «Що зникло?», потім 5 загадок у «Вгадай хто це!».</div>
+        <div class="guide-item"><strong>9. Bye Bye &amp; Диплом (3 хв):</strong> Заспівайте фінальну пісню, прикрасьте диплом наліпками та запустіть конфеті!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      // ---------- DATA ----------
+      const feelings = [
+        { emoji: "😊", word: "Happy", say: "I am happy!" },
+        { emoji: "🤩", word: "Great", say: "I am great!" },
+        { emoji: "🌟", word: "Wonderful", say: "I am wonderful!" },
+        { emoji: "😴", word: "Sleepy", say: "I am sleepy!" },
+        { emoji: "😋", word: "Hungry", say: "I am hungry!" }
+      ];
+
+      const animals = [
+        { id: "lion", emoji: "🦁", word: "Lion", ua: "Лев", color: "#f59e0b" },
+        { id: "elephant", emoji: "🐘", word: "Elephant", ua: "Слон", color: "#64748b" },
+        { id: "monkey", emoji: "🐒", word: "Monkey", ua: "Мавпочка", color: "#b45309" },
+        { id: "giraffe", emoji: "🦒", word: "Giraffe", ua: "Жирафа", color: "#eab308" },
+        { id: "zebra", emoji: "🦓", word: "Zebra", ua: "Зебра", color: "#475569" },
+        { id: "crocodile", emoji: "🐊", word: "Crocodile", ua: "Крокодил", color: "#10b981" },
+        { id: "parrot", emoji: "🦜", word: "Parrot", ua: "Папуга", color: "#ef4444" },
+        { id: "hippo", emoji: "🦛", word: "Hippo", ua: "Бегемот", color: "#8b5cf6" }
+      ];
+
+      const actions = [
+        { id: "jump", emoji: "🦘", word: "Jump", ua: "Стрибати", color: "#f97316" },
+        { id: "run", emoji: "🏃", word: "Run", ua: "Бігати", color: "#0ea5e9" },
+        { id: "swim", emoji: "🏊", word: "Swim", ua: "Плавати", color: "#06b6d4" },
+        { id: "fly", emoji: "🦋", word: "Fly", ua: "Літати", color: "#a855f7" },
+        { id: "climb", emoji: "🧗", word: "Climb", ua: "Лазити", color: "#22c55e" },
+        { id: "dance", emoji: "💃", word: "Dance", ua: "Танцювати", color: "#ec4899" },
+        { id: "sleep", emoji: "😴", word: "Sleep", ua: "Спати", color: "#6366f1" },
+        { id: "clap", emoji: "👏", word: "Clap", ua: "Плескати", color: "#eab308" }
+      ];
+
+      const shakeCommands = [
+        { emoji: "🙌", word: "Shake hands!", say: "I can shake my hands!" },
+        { emoji: "💃", word: "Shake hips!", say: "I can shake my hips!" },
+        { emoji: "🤪", word: "Shake head!", say: "I can shake my head!" },
+        { emoji: "👏", word: "Clap hands!", say: "Clap your hands!" }
+      ];
+
+      const builderSubjects = [
+        { id: "I", emoji: "👧", label: "I", speak: "I" },
+        { id: "lion", emoji: "🦁", label: "The lion", speak: "The lion" },
+        { id: "monkey", emoji: "🐒", label: "The monkey", speak: "The monkey" },
+        { id: "parrot", emoji: "🦜", label: "The parrot", speak: "The parrot" },
+        { id: "elephant", emoji: "🐘", label: "The elephant", speak: "The elephant" },
+        { id: "crocodile", emoji: "🐊", label: "The crocodile", speak: "The crocodile" }
+      ];
+
+      const builderModals = [
+        { id: "can", emoji: "✅", label: "can", speak: "can" },
+        { id: "cant", emoji: "❌", label: "can't", speak: "can't" }
+      ];
+
+      const builderVerbs = [
+        { id: "jump", emoji: "🦘", label: "jump" },
+        { id: "swim", emoji: "🏊", label: "swim" },
+        { id: "fly", emoji: "🦋", label: "fly" },
+        { id: "climb", emoji: "🧗", label: "climb" },
+        { id: "dance", emoji: "💃", label: "dance" },
+        { id: "run", emoji: "🏃", label: "run" }
+      ];
+
+      const sentenceChallenges = [
+        "Склади речення про себе: «Я вмію танцювати!»",
+        "Склади речення: «Папуга вміє літати!»",
+        "Склади смішне речення: «Слон не вміє літати!»",
+        "Склади речення: «Мавпочка вміє лазити!»",
+        "Склади речення: «Крокодил вміє плавати!»",
+        "Склади речення про себе: «Я вмію стрибати!»"
+      ];
+
+      const quizQuestions = [
+        {
+          prompt: "I am green and I have big teeth. I can swim! Who am I?",
+          answer: "crocodile",
+          options: ["crocodile", "parrot", "giraffe", "monkey"]
+        },
+        {
+          prompt: "I am very colorful! I can fly and talk! Who am I?",
+          answer: "parrot",
+          options: ["hippo", "parrot", "zebra", "lion"]
+        },
+        {
+          prompt: "I am very big and grey. I have a long nose! Who am I?",
+          answer: "elephant",
+          options: ["monkey", "elephant", "lion", "crocodile"]
+        },
+        {
+          prompt: "I love bananas and I can climb trees! Who am I?",
+          answer: "monkey",
+          options: ["zebra", "hippo", "monkey", "giraffe"]
+        },
+        {
+          prompt: "I am the king of the jungle! I can run fast and roar! Who am I?",
+          answer: "lion",
+          options: ["lion", "parrot", "elephant", "crocodile"]
+        }
+      ];
+
+      // ---------- STATE ----------
+      let soundEnabled = false;
+      let stars = 0;
+      let showWordLabels = true;
+      let timerSeconds = 60 * 60;
+      let timerInterval = null;
+      let audioCtx = null;
+
+      // ---------- HELPERS ----------
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      function showToast(msg) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function addStars(n = 1) {
+        stars += n;
+        $("#starCount").textContent = stars;
+        $("#finalStars").textContent = stars;
+        playChime();
+      }
+
+      function playTone(freq, duration = 0.12, type = "sine", vol = 0.08) {
+        if (!soundEnabled) return;
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (_) {}
+      }
+
+      function playChime() {
+        if (!soundEnabled) return;
+        playTone(523.25, 0.12, "triangle", 0.09);
+        setTimeout(() => playTone(659.25, 0.14, "triangle", 0.09), 90);
+        setTimeout(() => playTone(783.99, 0.22, "triangle", 0.09), 180);
+      }
+
+      function speak(text) {
+        if (!soundEnabled) {
+          showToast("🔇 Звук вимкнено. Натисніть «Звук: ВИМК» вгорі, щоб увімкнути!");
+          return;
+        }
+        if (!("speechSynthesis" in window)) {
+          showToast("Озвучка не підтримується цим браузером.");
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "en-US";
+          utter.rate = 0.88;
+          utter.pitch = 1.08;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      // ---------- SOUND TOGGLE ----------
+      $("#soundToggleBtn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        const btn = $("#soundToggleBtn");
+        if (soundEnabled) {
+          btn.textContent = "🔊 Звук: УВІМК";
+          btn.classList.remove("btn-sound-off");
+          btn.classList.add("btn-sound-on");
+          playChime();
+          showToast("🔊 Звук увімкнено!");
+        } else {
+          btn.textContent = "🔇 Звук: ВИМК";
+          btn.classList.remove("btn-sound-on");
+          btn.classList.add("btn-sound-off");
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          showToast("🔇 Звук вимкнено.");
+        }
+      });
+
+      // ---------- TIMER ----------
+      function renderTimer() {
+        const m = Math.floor(timerSeconds / 60);
+        const s = timerSeconds % 60;
+        $("#timerDisplay").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      $("#timerToggleBtn").addEventListener("click", () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          $("#timerToggleBtn").textContent = "Старт";
+        } else {
+          $("#timerToggleBtn").textContent = "Пауза";
+          timerInterval = setInterval(() => {
+            if (timerSeconds > 0) {
+              timerSeconds--;
+              renderTimer();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              $("#timerToggleBtn").textContent = "Готово!";
+              playChime();
+            }
+          }, 1000);
+        }
+      });
+
+      $("#timerResetBtn").addEventListener("click", () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerSeconds = 60 * 60;
+        $("#timerToggleBtn").textContent = "Старт";
+        renderTimer();
+      });
+
+      // ---------- NAVIGATION ----------
+      function goToStage(num) {
+        $$(".stage-tab").forEach((t) => t.classList.toggle("active", t.dataset.stage === String(num)));
+        $$(".stage-panel").forEach((p) => p.classList.toggle("active", p.id === `stage-${num}`));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      $$(".stage-tab").forEach((tab) => {
+        tab.addEventListener("click", () => goToStage(tab.dataset.stage));
+      });
+
+      $$("[data-goto]").forEach((btn) => {
+        btn.addEventListener("click", () => goToStage(btn.dataset.goto));
+      });
+
+      // ---------- STAGE 1: FEELINGS ----------
+      const feelingsGrid = $("#feelingsGrid");
+      feelings.forEach((f) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "feeling-btn";
+        btn.innerHTML = `<span class="feeling-emoji">${f.emoji}</span><span class="feeling-label">${f.word}</span>`;
+        btn.addEventListener("click", () => {
+          $$(".feeling-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          $("#feelingResponse").textContent = `${f.emoji} "${f.say}"`;
+          speak(f.say);
+        });
+        feelingsGrid.appendChild(btn);
+      });
+
+      $("#helloStarBtn").addEventListener("click", () => {
+        addStars(1);
+        showToast("⭐ +1 зірочка за Hello Song!");
+      });
+
+      // ---------- STAGE 2 & 3: FLASHCARDS ----------
+      function renderFlashcards(containerId, items) {
+        const grid = $(containerId);
+        grid.innerHTML = "";
+        items.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "flashcard";
+          card.innerHTML = `
+            <span class="fc-emoji">${item.emoji}</span>
+            <div class="fc-word" style="display:${showWordLabels ? "block" : "none"}">${item.word}</div>
+            <div class="fc-ua">${item.ua}</div>
+            <div class="fc-actions">
+              <button class="btn btn-sm btn-sky speak-fc-btn" type="button">🔊</button>
+              <button class="btn btn-sm learn-fc-btn" type="button">⭐ Вивчили</button>
+            </div>
+          `;
+          card.querySelector(".speak-fc-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            speak(item.word);
+          });
+          card.querySelector(".learn-fc-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (!card.classList.contains("learned")) {
+              card.classList.add("learned");
+              addStars(1);
+            }
+          });
+          card.addEventListener("click", () => speak(item.word));
+          grid.appendChild(card);
+        });
+      }
+
+      renderFlashcards("#animalsGrid", animals);
+      renderFlashcards("#actionsGrid", actions);
+
+      $("#toggleWordLabelsBtn").addEventListener("click", () => {
+        showWordLabels = !showWordLabels;
+        $("#toggleWordLabelsBtn").textContent = showWordLabels ? "👁️ Сховати підписи" : "👁️ Показати підписи";
+        $$(".fc-word").forEach((el) => {
+          el.style.display = showWordLabels ? "block" : "none";
+        });
+      });
+
+      // ---------- STAGE 4: MEMORY GAME ----------
+      let memFlipped = [];
+      let memLock = false;
+      let memMoves = 0;
+      let memMatchedPairs = 0;
+      let memTotalPairs = 6;
+
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function initMemoryGame() {
+        const mode = $("#memoryModeSelect").value;
+        let pool = [];
+        if (mode === "animals-6") {
+          pool = shuffle(animals).slice(0, 6);
+          memTotalPairs = 6;
+        } else if (mode === "actions-6") {
+          pool = shuffle(actions).slice(0, 6);
+          memTotalPairs = 6;
+        } else {
+          pool = [...shuffle(animals).slice(0, 4), ...shuffle(actions).slice(0, 4)];
+          memTotalPairs = 8;
+        }
+
+        const deck = shuffle([...pool, ...pool]);
+        memFlipped = [];
+        memLock = false;
+        memMoves = 0;
+        memMatchedPairs = 0;
+        $("#memMoves").textContent = "0";
+        $("#memPairs").textContent = `0 / ${memTotalPairs}`;
+
+        const grid = $("#memoryGrid");
+        grid.innerHTML = "";
+        deck.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mem-card";
+          btn.dataset.id = item.id;
+          btn.dataset.word = item.word;
+          btn.innerHTML = `
+            <div class="mem-inner">
+              <div class="mem-face mem-front">🌴</div>
+              <div class="mem-face mem-back">
+                <span class="mem-emoji">${item.emoji}</span>
+                <span class="mem-label">${item.word}</span>
+              </div>
+            </div>
+          `;
+          btn.addEventListener("click", () => handleMemFlip(btn));
+          grid.appendChild(btn);
+        });
+      }
+
+      function handleMemFlip(card) {
+        if (memLock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+        card.classList.add("flipped");
+        playTone(440, 0.08);
+        memFlipped.push(card);
+
+        if (memFlipped.length === 2) {
+          memLock = true;
+          memMoves++;
+          $("#memMoves").textContent = memMoves;
+          const [c1, c2] = memFlipped;
+          if (c1.dataset.id === c2.dataset.id) {
+            c1.classList.add("matched");
+            c2.classList.add("matched");
+            memMatchedPairs++;
+            $("#memPairs").textContent = `${memMatchedPairs} / ${memTotalPairs}`;
+            addStars(1);
+            speak(c1.dataset.word);
+            memFlipped = [];
+            memLock = false;
+            if (memMatchedPairs === memTotalPairs) {
+              setTimeout(() => {
+                launchConfetti();
+                showToast("🎉 Ура! Усі пари знайдено!");
+              }, 350);
+            }
+          } else {
+            setTimeout(() => {
+              c1.classList.remove("flipped");
+              c2.classList.remove("flipped");
+              memFlipped = [];
+              memLock = false;
+            }, 850);
+          }
+        }
+      }
+
+      $("#memRestartBtn").addEventListener("click", initMemoryGame);
+      $("#memoryModeSelect").addEventListener("change", initMemoryGame);
+      initMemoryGame();
+
+      // ---------- STAGE 5: SHAKE BREAK ----------
+      const shakeGrid = $("#shakeCommandsGrid");
+      shakeCommands.forEach((cmd) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "feeling-btn";
+        btn.innerHTML = `<span class="feeling-emoji">${cmd.emoji}</span><span class="feeling-label">${cmd.word}</span>`;
+        btn.addEventListener("click", () => speak(cmd.say));
+        shakeGrid.appendChild(btn);
+      });
+
+      $("#shakeStarBtn").addEventListener("click", () => {
+        addStars(1);
+        showToast("⭐ +1 зірочка за супер-руханку!");
+      });
+
+      // ---------- STAGE 6: TWO INTERACTIVE WHEELS ----------
+      function createWheel(canvasId, items) {
+        const canvas = $(canvasId);
+        const ctx = canvas.getContext("2d");
+        const count = items.length;
+        const arc = (2 * Math.PI) / count;
+        let currentAngle = 0;
+        let spinning = false;
+        let selectedItem = items[0];
+
+        function draw(angle) {
+          const cx = canvas.width / 2;
+          const cy = canvas.height / 2;
+          const r = cx - 8;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (let i = 0; i < count; i++) {
+            const start = angle + i * arc;
+            const end = start + arc;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, r, start, end);
+            ctx.closePath();
+            ctx.fillStyle = items[i].color;
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "#0f172a";
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(start + arc / 2);
+            ctx.textAlign = "right";
+            ctx.font = "bold 28px system-ui, sans-serif";
+            ctx.fillText(items[i].emoji, r - 18, 9);
+            ctx.font = "bold 13px system-ui, sans-serif";
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(items[i].word, r - 54, 5);
+            ctx.restore();
+          }
+
+          // Center hub
+          ctx.beginPath();
+          ctx.arc(cx, cy, 24, 0, 2 * Math.PI);
+          ctx.fillStyle = "#0f172a";
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "#f8fafc";
+          ctx.stroke();
+        }
+
+        draw(currentAngle);
+
+        function spin(onDone) {
+          if (spinning) return;
+          spinning = true;
+          const extraSpins = (4 + Math.random() * 3) * 2 * Math.PI;
+          const startAngle = currentAngle;
+          const targetAngle = startAngle + extraSpins;
+          const duration = 2600;
+          const startTime = performance.now();
+
+          function animate(now) {
+            const elapsed = now - startTime;
+            const t = Math.min(elapsed / duration, 1);
+            const easeOut = 1 - Math.pow(1 - t, 3);
+            currentAngle = startAngle + (targetAngle - startAngle) * easeOut;
+            draw(currentAngle);
+
+            if (t < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              spinning = false;
+              // Pointer is at top (-PI/2)
+              const norm = ((-Math.PI / 2 - currentAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+              const idx = Math.floor(norm / arc) % count;
+              selectedItem = items[idx];
+              playChime();
+              if (onDone) onDone(selectedItem);
+            }
+          }
+          requestAnimationFrame(animate);
+        }
+
+        return { spin, getSelected: () => selectedItem };
+      }
+
+      const wheel1 = createWheel("#wheelCanvas1", animals);
+      const wheel2 = createWheel("#wheelCanvas2", actions);
+
+      function updateComboBanner() {
+        const a = wheel1.getSelected();
+        const act = wheel2.getSelected();
+        $("#wheel1Pick").textContent = `${a.emoji} ${a.word}`;
+        $("#wheel2Pick").textContent = `${act.emoji} ${act.word}`;
+        $("#comboSentenceText").textContent = `The ${a.word.toLowerCase()} can ${act.word.toLowerCase()}! ${a.emoji}${act.emoji}`;
+      }
+
+      $("#spinWheel1Btn").addEventListener("click", () => {
+        playTone(330, 0.1);
+        wheel1.spin(updateComboBanner);
+      });
+
+      $("#spinWheel2Btn").addEventListener("click", () => {
+        playTone(390, 0.1);
+        wheel2.spin(updateComboBanner);
+      });
+
+      $("#spinBothBtn").addEventListener("click", () => {
+        playTone(350, 0.12);
+        let doneCount = 0;
+        const onOneDone = () => {
+          doneCount++;
+          if (doneCount === 2) {
+            updateComboBanner();
+            addStars(1);
+          }
+        };
+        wheel1.spin(onOneDone);
+        wheel2.spin(onOneDone);
+      });
+
+      $("#speakComboBtn").addEventListener("click", () => {
+        const a = wheel1.getSelected();
+        const act = wheel2.getSelected();
+        speak(`The ${a.word.toLowerCase()} can ${act.word.toLowerCase()}!`);
+      });
+
+      let realScore = 0;
+      let sillyScore = 0;
+      $("#voteRealBtn").addEventListener("click", () => {
+        realScore++;
+        $("#realScore").textContent = realScore;
+        addStars(1);
+      });
+      $("#voteSillyBtn").addEventListener("click", () => {
+        sillyScore++;
+        $("#sillyScore").textContent = sillyScore;
+        addStars(1);
+      });
+
+      // ---------- STAGE 7: SENTENCE BUILDER ----------
+      let selectedSubj = builderSubjects[0];
+      let selectedModal = builderModals[0];
+      let selectedVerb = builderVerbs[5]; // dance
+      let challengeIdx = 0;
+
+      function renderSentenceBuilder() {
+        $("#slotSubject").innerHTML = `<span style="font-size:38px;">${selectedSubj.emoji}</span><span>${selectedSubj.label}</span>`;
+        $("#slotModal").innerHTML = `<span style="font-size:38px;">${selectedModal.emoji}</span><span>${selectedModal.label}</span>`;
+        $("#slotVerb").innerHTML = `<span style="font-size:38px;">${selectedVerb.emoji}</span><span>${selectedVerb.label}</span>`;
+        $("#builtSentenceText").textContent = `${selectedSubj.label} ${selectedModal.label} ${selectedVerb.label}!`;
+      }
+
+      function populateBuilderTiles(containerId, items, getActiveId, onPick) {
+        const box = $(containerId);
+        box.innerHTML = "";
+        items.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `builder-tile ${getActiveId() === item.id ? "active" : ""}`;
+          btn.innerHTML = `<span style="font-size:32px;">${item.emoji}</span><span>${item.label}</span>`;
+          btn.addEventListener("click", () => {
+            onPick(item);
+            renderSentenceBuilder();
+            populateAllBuilderTiles();
+            playTone(500, 0.07);
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function populateAllBuilderTiles() {
+        populateBuilderTiles("#subjectTiles", builderSubjects, () => selectedSubj.id, (v) => (selectedSubj = v));
+        populateBuilderTiles("#modalTiles", builderModals, () => selectedModal.id, (v) => (selectedModal = v));
+        populateBuilderTiles("#verbTiles", builderVerbs, () => selectedVerb.id, (v) => (selectedVerb = v));
+      }
+
+      populateAllBuilderTiles();
+      renderSentenceBuilder();
+
+      $("#speakBuiltBtn").addEventListener("click", () => {
+        speak(`${selectedSubj.speak} ${selectedModal.speak} ${selectedVerb.label}!`);
+      });
+
+      $("#saveSentenceStarBtn").addEventListener("click", () => {
+        addStars(1);
+        showToast("⭐ Чудове речення! +1 зірочка!");
+      });
+
+      $("#newChallengeBtn").addEventListener("click", () => {
+        challengeIdx = (challengeIdx + 1) % sentenceChallenges.length;
+        $("#challengeBanner").textContent = `🎯 Завдання: ${sentenceChallenges[challengeIdx]}`;
+      });
+
+      // ---------- STAGE 8: BONUS GAMES ----------
+      $("#tabMissingBtn").addEventListener("click", () => {
+        $("#tabMissingBtn").classList.add("btn-sky");
+        $("#tabQuizBtn").classList.remove("btn-sky");
+        $("#gameMissingPanel").style.display = "block";
+        $("#gameQuizPanel").style.display = "none";
+      });
+
+      $("#tabQuizBtn").addEventListener("click", () => {
+        $("#tabQuizBtn").classList.add("btn-sky");
+        $("#tabMissingBtn").classList.remove("btn-sky");
+        $("#gameMissingPanel").style.display = "none";
+        $("#gameQuizPanel").style.display = "block";
+      });
+
+      // Game A: What's Missing
+      let missingPool = [];
+      let hiddenIndex = -1;
+
+      function setupMissingRound() {
+        missingPool = shuffle([...animals, ...actions]).slice(0, 5);
+        hiddenIndex = -1;
+        $("#hideOneBtn").disabled = false;
+        $("#revealMissingBtn").disabled = true;
+        $("#missingStatus").innerHTML = `Запам'ятай усі 5 карток, а потім натисни <strong>«🙈 Заплющ очі!»</strong>`;
+        renderMissingCards(false);
+      }
+
+      function renderMissingCards(hideSecret) {
+        const stage = $("#missingStage");
+        stage.innerHTML = "";
+        missingPool.forEach((item, idx) => {
+          const div = document.createElement("div");
+          div.className = "missing-card";
+          if (hideSecret && idx === hiddenIndex) {
+            div.classList.add("hidden-mystery");
+            div.innerHTML = `<span style="font-size:48px;">❓</span><span style="font-weight:800; margin-top:6px;">Що зникло?</span>`;
+          } else {
+            div.innerHTML = `<span style="font-size:52px;">${item.emoji}</span><span style="font-weight:800; margin-top:6px;">${item.word}</span>`;
+          }
+          stage.appendChild(div);
+        });
+      }
+
+      $("#hideOneBtn").addEventListener("click", () => {
+        hiddenIndex = Math.floor(Math.random() * missingPool.length);
+        $("#hideOneBtn").disabled = true;
+        $("#revealMissingBtn").disabled = false;
+        $("#missingStatus").textContent = "👀 Розплющуй очі! Яка картка зникла? Назви її англійською!";
+        renderMissingCards(true);
+        playTone(380, 0.15);
+      });
+
+      $("#revealMissingBtn").addEventListener("click", () => {
+        const answer = missingPool[hiddenIndex];
+        renderMissingCards(false);
+        $("#revealMissingBtn").disabled = true;
+        $("#missingStatus").innerHTML = `🎉 Це був: <strong>${answer.emoji} ${answer.word}</strong>!`;
+        addStars(1);
+        speak(answer.word);
+      });
+
+      $("#newMissingRoundBtn").addEventListener("click", setupMissingRound);
+      setupMissingRound();
+
+      // Game B: Quiz
+      let quizIdx = 0;
+      let quizAnswered = false;
+
+      function renderQuizQuestion() {
+        const q = quizQuestions[quizIdx];
+        quizAnswered = false;
+        $("#quizNum").textContent = quizIdx + 1;
+        $("#quizTotal").textContent = quizQuestions.length;
+        $("#quizPrompt").textContent = q.prompt;
+        $("#quizFeedback").textContent = "";
+        $("#nextQuizBtn").style.display = "none";
+
+        const optsBox = $("#quizOptions");
+        optsBox.innerHTML = "";
+        q.options.forEach((optId) => {
+          const item = animals.find((a) => a.id === optId);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.innerHTML = `<span style="font-size:48px;">${item.emoji}</span><span>${item.word}</span>`;
+          btn.addEventListener("click", () => {
+            if (quizAnswered) return;
+            if (item.id === q.answer) {
+              quizAnswered = true;
+              btn.classList.add("correct");
+              $("#quizFeedback").textContent = `🎉 Правильно! It is a ${item.word}!`;
+              $("#quizFeedback").style.color = "var(--emerald)";
+              addStars(1);
+              speak(item.word);
+              $("#nextQuizBtn").style.display = "inline-flex";
+            } else {
+              btn.classList.add("wrong");
+              $("#quizFeedback").textContent = "Спробуй ще раз! 💡";
+              $("#quizFeedback").style.color = "var(--rose)";
+              playTone(220, 0.15, "sawtooth", 0.05);
+            }
+          });
+          optsBox.appendChild(btn);
+        });
+      }
+
+      $("#speakQuizBtn").addEventListener("click", () => {
+        speak(quizQuestions[quizIdx].prompt);
+      });
+
+      $("#nextQuizBtn").addEventListener("click", () => {
+        quizIdx = (quizIdx + 1) % quizQuestions.length;
+        renderQuizQuestion();
+      });
+      renderQuizQuestion();
+
+      // ---------- STAGE 9: STICKERS & CONFETTI ----------
+      let stickersAdded = false;
+      $$(".sticker-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const board = $("#stickerBoard");
+          if (!stickersAdded) {
+            board.innerHTML = "";
+            stickersAdded = true;
+          }
+          const span = document.createElement("span");
+          span.textContent = btn.dataset.sticker;
+          board.appendChild(span);
+          playChime();
+        });
+      });
+
+      function launchConfetti() {
+        const canvas = $("#confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#10b981", "#38bdf8", "#f59e0b", "#f43f5e", "#a78bfa"];
+        const pieces = Array.from({ length: 110 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI
+        }));
+
+        let frames = 0;
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += 0.08;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          frames++;
+          if (frames < 150) {
+            requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      $("#celebrateBtn").addEventListener("click", () => {
+        launchConfetti();
+        playChime();
+      });
+
+      // ---------- TEACHER GUIDE MODAL ----------
+      $("#guideOpenBtn").addEventListener("click", () => $("#guideModal").classList.add("open"));
+      $("#guideCloseBtn").addEventListener("click", () => $("#guideModal").classList.remove("open"));
+      $("#guideModal").addEventListener("click", (e) => {
+        if (e.target === $("#guideModal")) $("#guideModal").classList.remove("open");
+      });
+    })();
+  </script>
+</body>
+</html>
